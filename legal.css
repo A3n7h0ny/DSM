@@ -1,0 +1,224 @@
+/* Legal pages (POPIA + Terms) on the shared navy / white / orange system. */
+.lg-hero {
+  background: var(--navy);
+  color: #fff;
+  padding: 64px 0 44px;
+  border-bottom: 4px solid var(--orange)
+}
+
+.lg-hero h1 {
+  font-size: clamp(32px, 5vw, 52px);
+  font-weight: 800;
+  letter-spacing: -.03em
+}
+
+.lg-meta {
+  margin-top: 14px;
+  color: #AFBDD2;
+  font-size: 15px;
+  max-width: 62ch
+}
+
+.lg-meta strong {
+  color: #fff;
+  font-weight: 600
+}
+
+.lg-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 28px
+}
+
+.lg-jump a {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, .22);
+  color: #D3DCEA;
+  font-size: 13.5px;
+  white-space: nowrap;
+  transition: .15s
+}
+
+.lg-jump a:hover {
+  background: var(--orange);
+  border-color: var(--orange);
+  color: #fff
+}
+
+.lg-body {
+  padding: 64px 0 96px
+}
+
+.lg-body .wrap {
+  max-width: 820px
+}
+
+.lg-body h2 {
+  font-size: clamp(22px, 2.6vw, 28px);
+  font-weight: 700;
+  margin: 46px 0 12px;
+  scroll-margin-top: 96px
+}
+
+.lg-body h3 {
+  font-size: 19px;
+  font-weight: 700;
+  margin-bottom: 10px
+}
+
+.lg-body p,
+.lg-body li {
+  color: #34445C;
+  font-size: 16.5px;
+  line-height: 1.75;
+  overflow-wrap: anywhere
+}
+
+.lg-body p {
+  margin-bottom: 16px
+}
+
+.lg-body ul {
+  margin: 0 0 18px;
+  padding-left: 22px;
+  list-style: disc
+}
+
+.lg-body li {
+  margin-bottom: 8px
+}
+
+.lg-body li strong,
+.lg-body p strong {
+  color: var(--ink)
+}
+
+.lg-body a {
+  color: var(--orange-ink, #C2410C);
+  text-decoration: underline;
+  text-underline-offset: 3px
+}
+
+.lg-box {
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 26px 28px;
+  margin: 30px 0;
+  scroll-margin-top: 96px
+}
+
+.lg-box p:last-child,
+.lg-box ul:last-child {
+  margin-bottom: 0
+}
+
+.lg-box--navy {
+  background: var(--navy);
+  border-color: var(--navy)
+}
+
+.lg-box--navy h3 {
+  color: #fff
+}
+
+.lg-box--navy p,
+.lg-box--navy li {
+  color: #C9D5E6
+}
+
+.lg-box--navy strong {
+  color: #fff
+}
+
+.lg-box--navy a {
+  color: var(--orange)
+}
+
+.lg-ack {
+  margin-top: 44px;
+  padding: 24px 28px;
+  border: 1px solid var(--line);
+  border-radius: 16px
+}
+
+.lg-ack label {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font: 600 16px var(--f-h);
+  cursor: pointer
+}
+
+.lg-ack input {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--orange);
+  flex: none
+}
+
+.lg-ack .sub {
+  margin: 10px 0 0 34px;
+  font-size: 13.5px;
+  color: var(--mute)
+}
+
+.lg-ack .done {
+  margin: 14px 0 0 34px;
+  font-size: 14.5px;
+  color: var(--ink)
+}
+
+.lg-ack .done[hidden] {
+  display: none
+}
+
+.lg-ack .done button {
+  margin-left: 8px;
+  background: none;
+  border: 0;
+  color: var(--orange-ink, #C2410C);
+  text-decoration: underline;
+  cursor: pointer;
+  font: inherit
+}
+
+@media(max-width:620px) {
+  .lg-hero {
+    padding: 44px 0 32px
+  }
+
+  .lg-jump {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin-right: -24px;
+    padding-right: 24px;
+    padding-bottom: 6px;
+    scrollbar-width: none
+  }
+
+  .lg-jump::-webkit-scrollbar {
+    display: none
+  }
+
+  .lg-body {
+    padding: 44px 0 72px
+  }
+
+  .lg-body p,
+  .lg-body li {
+    font-size: 16px
+  }
+
+  .lg-box,
+  .lg-ack {
+    padding: 22px 20px
+  }
+
+  .lg-ack .sub,
+  .lg-ack .done {
+    margin-left: 0
+  }
+}
