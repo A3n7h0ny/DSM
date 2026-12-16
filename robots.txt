@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://dsmapplianceexpertrepairs.co.za/sitemap.xml
+Sitemap: https://www.dsmapplianceexpertrepairs.co.za/sitemap.xml
