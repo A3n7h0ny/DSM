@@ -1,11 +1,9 @@
+# www / non-www redirects are handled by Netlify automatically based on the
+# "primary domain" you pick under Domain management. Do NOT add a manual
+# redirect between them: it will loop if it disagrees with the primary domain.
+
 [[headers]]
   for = "/*"
   [headers.values]
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
-
-[[redirects]]
-  from = "https://www.dsmapplianceexpertrepairs.co.za/*"
-  to = "https://dsmapplianceexpertrepairs.co.za/:splat"
-  status = 301
-  force = true
