@@ -66,26 +66,13 @@ document.querySelectorAll('img[data-fallback]').forEach(img => {
   if (img.complete && img.naturalWidth === 0) swap();
 });
 
-// ---- Google Analytics (GA4) ----
-// Paste your Measurement ID between the quotes (looks like G-XXXXXXXXXX). Leave it empty to keep analytics off.
-const GA_ID = '';
-if (GA_ID) {
-  window.dataLayer = window.dataLayer || [];
-  window.gtag = function () { dataLayer.push(arguments); };
-  const s = document.createElement('script');
-  s.async = true;
-  s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
-  document.head.appendChild(s);
-  gtag('js', new Date());
-  gtag('config', GA_ID);
-
-  // phone taps and WhatsApp clicks
-  document.addEventListener('click', e => {
-    const a = e.target.closest('a[href^="tel:"], a[href*="wa.me"]');
-    if (!a) return;
-    gtag('event', a.href.startsWith('tel:') ? 'phone_click' : 'whatsapp_click', { link_url: a.href, page_path: location.pathname });
-  });
-
-  // a form was submitted (the thank-you page only loads after a real submission)
-  if (location.pathname.replace(/\.html$/, '') === '/thank-you') gtag('event', 'generate_lead', { form_name: 'repair-request' });
-}
+// ---- Events for Google Tag Manager (phone taps, WhatsApp clicks, form submitted) ----
+// In Tag Manager, create Custom Event triggers named phone_click, whatsapp_click and generate_lead.
+window.dataLayer = window.dataLayer || [];
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="tel:"], a[href*="wa.me"]');
+  if (!a) return;
+  dataLayer.push({ event: a.href.startsWith('tel:') ? 'phone_click' : 'whatsapp_click', link_url: a.href, page_path: location.pathname });
+});
+// the thank-you page only loads after a real form submission
+if (location.pathname.replace(/\.html$/, '') === '/thank-you') dataLayer.push({ event: 'generate_lead', form_name: 'repair-request' });
