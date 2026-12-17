@@ -6,3 +6,9 @@
     # Only scripts from this site (plus Google Analytics) may run. This also stops the
     # "Powered by Netlify" badge, which Netlify injects as an inline script.
     Content-Security-Policy = "script-src 'self' https://www.googletagmanager.com;"
+
+# Short address for the thank-you page (only used when no file exists at /thank-you)
+[[redirects]]
+  from = "/thank-you"
+  to = "/thank-you.html"
+  status = 200
